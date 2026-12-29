@@ -1,0 +1,63 @@
+/* The selection count and copy control stay in reach while browsing long lists. */
+#quick{
+ position:sticky;top:0;z-index:5;min-height:58px;gap:5px;
+ padding:8px 0;background:var(--card);border-bottom:1px solid #393848;
+}
+.pickActions{display:flex;align-items:center;gap:14px}
+.pickActions>button:not(.primary){color:#dad6e8;min-height:40px}
+.pickActions>button:not(.primary):hover{color:var(--pink)}
+#toChain{font-size:15px;color:#ffc0dc;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#toChain i svg{width:15px;height:15px}
+#quickCopy{min-height:40px;padding:0 15px;font-size:14px}
+#pickHelp{font-size:13px;line-height:1.6;color:#bcb9ce;margin:10px 0 15px}
+#chain.unpicked:empty:before{content:"点选标签后，所选内容会按顺序显示在这里"}
+.body .tools{margin:-2px 0 4px;padding-bottom:5px;border-bottom:1px solid #ffffff10}
+.body .tools button{min-height:34px;font-size:14px;color:#cbc9df;gap:5px}
+.body .tools button i svg{width:16px;height:16px}
+.body .tools button:hover:not(:disabled){color:var(--tone)}
+.topic+.topic{margin-top:8px}
+.topicHead{gap:7px;color:#e9e7f7;font-size:14px;min-height:35px;font-weight:520;padding:2px 0;text-align:left}
+.topicHead small{font:450 13px/1.25 Outfit,sans-serif;letter-spacing:.02em;color:#b5b2c9;white-space:nowrap}
+.topicHead:hover{color:var(--tone)!important}
+.chip{border-radius:9px;transition:background .14s,border-color .14s}
+.chip .tagPick{display:inline-flex;align-items:center;gap:7px;min-height:35px;padding:6px 4px 6px 9px;justify-content:flex-start}
+.chip .tagPick>span:last-child{min-width:0}
+.chip .tagEdit{display:flex;justify-content:center;align-items:center;min-width:31px;font:600 17px/1 sans-serif;color:inherit;padding:0 6px;opacity:.82}
+.chip .tagEdit:hover{opacity:1}
+.chip .tagEdit:focus-visible,.chip .tagPick:focus-visible{outline-offset:-3px;border-radius:7px}
+.chip sup{margin-left:4px}
+.chip.dim{background:#171722;color:#c1bdd2;border-color:#434255}
+.tick{display:inline-flex;flex:0 0 14px;height:14px;align-items:center;justify-content:center;border-radius:4px;border:1.4px solid #827f97}
+[aria-pressed=true]>.tick,[aria-pressed=mixed]>.tick{background:var(--tone);border-color:transparent}
+[aria-pressed=true]>.tick:after{content:"";width:4px;height:8px;border:solid #191927;border-width:0 1.8px 1.8px 0;transform:translateY(-1px) rotate(45deg)}
+[aria-pressed=mixed]>.tick:after{content:"";width:7px;height:2px;background:#212131}
+.moreTags{display:flex;gap:5px;margin:10px auto 0;color:#c6c2d9;font-weight:400;min-height:34px}
+.moreTags[aria-expanded=true] i{transform:rotate(180deg)}
+#assign{width:100%;max-width:100%;font-size:16px}
+#groups button{scroll-margin-top:70px}
+#groups .step{scroll-margin-top:66px}
+#groups .step .total{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:780px),(pointer:coarse){
+ .chip .tagPick{min-height:40px;padding-left:9px}
+ .chip .tagEdit{min-width:34px}
+ .topicHead,.body .tools button{min-height:38px}
+ .chips{gap:8px 6px}
+ #quickCopy{min-height:42px}
+ .pickActions{gap:11px}
+ #pickHelp{font-size:13px;margin-bottom:11px}
+}
+@media(max-width:460px){
+ #quickCopy{padding:0 11px}
+ #quick{margin:0 -3px}
+ .pickActions{gap:10px}
+ #toChain{font-size:14px}
+ .summary{gap:7px}
+ .summary .title small{font-size:12px}
+}
+@media(max-width:370px){
+ #quickCopy{padding-inline:10px}
+ #quickCopy i,#toChain i{display:none}
+ .pickActions{gap:9px}
+ #quick button,.body .tools button{font-size:13px}
+ .toolbar>.row{gap:7px}
+}

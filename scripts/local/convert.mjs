@@ -1,0 +1,12 @@
+import Lex from './app/lexicon.js';
+import {narrate} from './app/narrative.js';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+const read=f=>readFileSync(new URL('web/engine/'+f,import.meta.url));
+const lex=Lex.create(JSON.parse(read('labels.json')),JSON.parse(gunzipSync(read('characters.gzp'))));
+const args=process.argv.slice(2);
+const data=args.filter(t=>!t.startsWith('--')).join(' ')||readFileSync(0,'utf8');
+const parsed=args.includes('--tags')?{tags:Lex.splitTags(data).map(t=>lex.describe(t.name,t))}:lex.parse(data);
+const text=parsed.tags.map(t=>Lex.printTag(t,!args.includes('--underscore'))).join(', ');
+const description=narrate(parsed.tags,args.includes('--en')?'en':'zh');
+console.log(args.includes('--json')?JSON.stringify({...parsed,text,description}):args.includes('--describe')?description:text);

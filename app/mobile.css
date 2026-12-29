@@ -1,0 +1,94 @@
+/* Whole-target native controls keep the chooser on the user's own tap. */
+.file-pick{position:relative;overflow:hidden;cursor:pointer;display:flex}
+.image-input{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+ z-index:2;display:block;font-size:16px;line-height:1;color:transparent;
+ border:0;background:transparent;cursor:pointer;opacity:.001;
+}
+.image-input::file-selector-button{width:100%;height:100%;cursor:pointer}
+.image-input::-webkit-file-upload-button{width:100%;height:100%;cursor:pointer}
+.drop:focus-within,.file-pick:focus-within{outline:2px solid #ff8fc1;outline-offset:2px}
+.drop .picker-actions .file-pick,.picker-trouble,.touch-label{display:none}
+.picker-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.picker-trouble{position:relative;z-index:3;font-size:.86rem;font-weight:450;color:#c7bdd8;padding:8px 16px;min-height:40px;margin:1px 0 -7px}
+.picker-trouble:hover{color:var(--pink)}
+.drop .picker-actions>.primary{pointer-events:none}
+.drop .file-pick{z-index:3;background:#312c41;border-color:#51445e}
+.file-pick.secondary{font-weight:500;font-size:.92rem}
+.picker-help h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+.picker-help h3:not(:first-child){margin-top:22px}
+.picker-help .picker-actions{margin-top:14px;justify-content:flex-start}
+.picker-help .picker-actions>*{height:44px;padding:0 14px;font-size:.9rem;flex:1;gap:6px}
+.picker-help .paste-target,.site-url{display:flex;width:100%;align-items:center;gap:9px;font-size:1rem;background:#15151d;border:1px solid #414157;border-radius:10px;padding:0 12px;min-height:46px;margin-top:12px;line-height:1.5;overflow:hidden}
+.paste-target textarea{min-width:0;min-height:44px;display:block;flex:1;resize:none;outline:none;background:transparent;border:0;padding:10px 0}
+.paste-target textarea::placeholder{color:#b6b3c9}
+.paste-target:focus-within{border-color:var(--pink)}
+.picker-help [role=status]:not(:empty){margin-top:12px;color:#ffc6de}
+.waiting p{overflow-wrap:anywhere}
+@media(max-width:780px),(pointer:coarse){
+ .drag-label{display:none}
+ .touch-label{display:block}
+ .drop .picker-actions .file-pick{display:flex}
+ .picker-trouble{display:flex}
+ .drop .picker-actions>span{padding-inline:16px;font-size:.94rem;min-height:44px;gap:6px}
+ .drop .picker-actions>.file-pick:active{background:#3c3450}
+ .upload-body:has(.drop){min-height:274px}
+ .drop small{margin-bottom:17px}
+ .drop .photo-art{margin:0 0 8px;width:100px}
+ .file-info .file-pick{min-height:44px}
+}
+@media(max-width:390px){
+ .drop .picker-actions>span,.picker-help .picker-actions>*{padding-inline:11px;font-size:.87rem;gap:5px}
+ .picker-actions{gap:8px}
+}
+@media(max-width:360px){
+ .drop .picker-actions>span,.picker-help .picker-actions>*{padding-inline:8px}
+ .picker-help .picker-actions svg.lucide{display:none}
+}
+
+/* The picker overlays the drop target, never the rest of the workbench. */
+#drop{position:relative;cursor:pointer}
+.mobile-tabs{display:none}
+.file .file-pick{flex:0 0 auto;color:var(--pink);padding:6px 5px;align-items:center;justify-content:center}
+.file .file-pick:hover{color:white}
+.picker-actions .file-pick svg{width:18px;height:18px}
+#quick{display:flex;justify-content:space-between;gap:8px;padding:1px 0 12px;align-items:center}
+#quickCopy{font-size:13px;min-height:36px;gap:6px;padding:0 12px}
+#textHold{color:#c3b8dc;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+#content .file-pick{padding-inline:16px}
+#content #siteURL{font-size:14px;width:100%;margin-block:12px}
+#output{scroll-margin-top:20px}
+@media (pointer:coarse){
+ #drop{height:264px}
+ .file .file-pick{min-height:40px}
+}
+@media (max-width:780px){
+ .mobile-tabs{display:flex;gap:4px;padding:4px;background:#1e1e2c;border-radius:14px;border:1px solid #363344}
+ .mobile-tabs button{flex:1;gap:6px;min-height:41px;color:#cbc6d9;font-size:14px;white-space:nowrap;border-radius:10px}
+ .mobile-tabs button[aria-pressed=true]{color:#ffabd3;background:#442d45;font-weight:600}
+ .mobile-tabs i svg{height:17px;width:17px}
+ #layout:not([data-pane=image]) .image,#layout:not([data-pane=writing]) .writing{display:none}
+ #drop{height:224px}
+ #drop .primary{min-height:44px}
+ #drop small{margin-bottom:10px}
+ #manual,#description,#postID,#pasteAlt{font-size:16px}
+ #manual::placeholder,#description::placeholder{font-size:13px}
+ #description{min-height:126px}
+ .summary .title small{line-height:1.55}
+ .file-pick.secondary{font-size:14px}
+ #quickCopy{min-height:40px}
+ #quick .quiet{padding-inline:1px}
+}
+@media(max-width:380px){
+ .mobile-tabs button{font-size:13px;gap:4px}
+ .mobile-tabs i{display:none}
+ #drop .primary{padding-inline:13px}
+ #quickCopy{padding-inline:8px}
+}
+.index .dot{background:#88cafa}
+.chip sup.indexed{color:#a5d6ff;font-size:12px}
+.routeLabel{display:block;font-size:14px;margin:12px 0 7px}
+#channel{font-size:15px;max-width:100%;width:100%;margin-bottom:10px;color-scheme:dark}
+#channel:disabled{opacity:.55}
+#network,#notice{font-size:14px}
+@media(max-width:380px){#network{font-size:13px}}
